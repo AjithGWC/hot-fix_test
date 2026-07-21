@@ -42,6 +42,10 @@ const Home = () => {
           </div>
         </div>
       </section>
+
+      <footer style={{ marginTop: '20px', textAlign: 'center', color: '#95a5a6', fontSize: '12px' }}>
+        Last updated: {new Date().toLocaleDateString()}
+      </footer>
     </div>
   );
 };
