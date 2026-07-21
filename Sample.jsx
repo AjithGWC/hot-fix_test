@@ -25,6 +25,10 @@ const Sample = () => {
     setItems(items.filter(item => item.id !== id));
   };
 
+  const clearCompleted = () => {
+    setItems(items.filter(item => !item.completed));
+  };
+
   return (
     <div style={{ padding: '20px', fontFamily: 'Arial, sans-serif', maxWidth: '600px', margin: '0 auto' }}>
       <h1 style={{ color: '#2c3e50', borderBottom: '2px solid #3498db', paddingBottom: '10px' }}>Sample Page</h1>
@@ -70,9 +74,17 @@ const Sample = () => {
           ))}
         </ul>
 
-        <p style={{ marginTop: '15px', color: '#95a5a6', fontSize: '14px' }}>
-          {items.filter(i => !i.completed).length} tasks remaining
-        </p>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '15px' }}>
+          <p style={{ color: '#95a5a6', fontSize: '14px', margin: 0 }}>
+            {items.filter(i => !i.completed).length} tasks remaining
+          </p>
+          <button
+            onClick={clearCompleted}
+            style={{ padding: '6px 12px', backgroundColor: '#ecf0f1', color: '#2c3e50', border: 'none', borderRadius: '4px', cursor: 'pointer', fontSize: '12px' }}
+          >
+            Clear Completed
+          </button>
+        </div>
       </div>
     </div>
   );
