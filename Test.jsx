@@ -5,10 +5,13 @@ const Test = () => {
   const [testResults, setTestResults] = useState([]);
   const [loading, setLoading] = useState(false);
 
+  const [duration, setDuration] = useState(null);
+
   const runTests = () => {
     setLoading(true);
     setTestStatus('running');
-    
+    const startedAt = Date.now();
+
     // Simulate test execution
     setTimeout(() => {
       const results = [
@@ -20,12 +23,14 @@ const Test = () => {
       setTestResults(results);
       setTestStatus('completed');
       setLoading(false);
+      setDuration(Date.now() - startedAt);
     }, 2000);
   };
 
   const resetTests = () => {
     setTestStatus('pending');
     setTestResults([]);
+    setDuration(null);
   };
 
   const passedCount = testResults.filter(r => r.passed).length;
@@ -83,6 +88,11 @@ const Test = () => {
                   </p>
                 </div>
               </div>
+              {duration !== null && (
+                <p style={{ marginTop: '15px', marginBottom: 0, color: '#95a5a6', fontSize: '12px' }}>
+                  Completed in {(duration / 1000).toFixed(1)}s
+                </p>
+              )}
             </div>
 
             <h3 style={{ color: '#2c3e50', marginTop: '20px' }}>Test Results</h3>
